@@ -1,0 +1,2878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>My Little Journal</title>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+ --pink:#f7cfe0;
+ --pink2:#fdeaf3;
+ --purple:#d8c5eb;
+ --purple2:#eee5f7;
+ --purpleDark:#76527f;
+ --cream:#fff8e9;
+ --blue:#ccebf5;
+ --white:#fff;
+ --text:#59475f;
+ --shadow:rgba(72,48,82,.22);
+}
+
+html,body{
+ margin:0;
+ min-height:100%;
+}
+
+body{
+ font-family:"Trebuchet MS",Arial,sans-serif;
+ color:var(--text);
+ background:
+ radial-gradient(circle at 10% 10%,#fff,transparent 25%),
+ radial-gradient(circle at 90% 90%,#fff,transparent 25%),
+ linear-gradient(135deg,var(--pink),var(--purple),var(--cream),var(--blue));
+ overflow-x:hidden;
+}
+
+/* ================= LOGIN ================= */
+
+#loginScreen{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+
+.loginCard{
+ width:min(450px,100%);
+ padding:35px;
+ text-align:center;
+ background:rgba(255,255,255,.96);
+ border:5px solid var(--purple);
+ border-radius:32px;
+ box-shadow:0 25px 65px var(--shadow);
+}
+
+.loginBow{
+ font-size:70px;
+ filter:drop-shadow(7px 10px 5px rgba(70,45,80,.2));
+}
+
+.loginCard h1{
+ margin:0 0 5px;
+ color:#936a9d;
+ font-size:34px;
+}
+
+.loginCard p{
+ color:#927c99;
+ line-height:1.5;
+}
+
+.loginCard input{
+ width:100%;
+ padding:14px;
+ margin-top:10px;
+ border:2px solid var(--pink);
+ border-radius:14px;
+ background:var(--cream);
+ color:var(--text);
+ font-size:16px;
+ outline:none;
+}
+
+.loginCard input:focus{
+ border-color:var(--purpleDark);
+}
+
+.mainButton{
+ width:100%;
+ padding:15px;
+ margin-top:18px;
+ border:0;
+ border-radius:15px;
+ background:linear-gradient(135deg,var(--purple),var(--pink));
+ color:var(--text);
+ font-size:17px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+#loginMessage{
+ margin-top:13px;
+ color:#c56c92;
+ min-height:20px;
+}
+
+/* ================= APP ================= */
+
+#journal{
+ display:none;
+ min-height:100vh;
+ padding:14px;
+}
+
+.topBar{
+ width:min(1150px,100%);
+ margin:0 auto 12px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+}
+
+.topBar h2{
+ margin:0;
+ color:var(--purpleDark);
+}
+
+.topActions{
+ display:flex;
+ gap:6px;
+ flex-wrap:wrap;
+ justify-content:flex-end;
+}
+
+.topActions button,
+.smallButton{
+ border:0;
+ border-radius:11px;
+ padding:9px 12px;
+ background:white;
+ color:var(--text);
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.lock{
+ background:var(--pink)!important;
+}
+
+/* ================= BOOK ================= */
+
+.book{
+ width:min(1100px,100%);
+ height:700px;
+ margin:auto;
+ position:relative;
+ perspective:2200px;
+}
+
+.bookBase{
+ position:absolute;
+ inset:0;
+ border-radius:22px;
+ background:
+ linear-gradient(
+  90deg,
+  #ddc8e8 0%,
+  #fff8e9 4%,
+  #fffdf8 48.5%,
+  #d8c4e4 50%,
+  #fffdf8 51.5%,
+  #fff8e9 96%,
+  #ddc8e8 100%
+ );
+ box-shadow:
+ 0 25px 55px var(--shadow),
+ inset 0 0 35px rgba(80,55,90,.12);
+}
+
+.spine{
+ position:absolute;
+ z-index:30;
+ left:50%;
+ top:0;
+ width:7px;
+ height:100%;
+ transform:translateX(-50%);
+ background:linear-gradient(
+  to right,
+  rgba(80,50,90,.3),
+  white,
+  rgba(80,50,90,.2)
+ );
+ pointer-events:none;
+}
+
+/* ================= PAGES ================= */
+
+.page{
+ position:absolute;
+ top:0;
+ width:50%;
+ height:100%;
+ padding:20px 25px;
+ background:linear-gradient(90deg,#fff7e8,#fffdf9);
+ border:1px solid #eaddec;
+ box-shadow:0 5px 18px rgba(70,50,80,.18);
+ overflow:hidden;
+}
+
+.leftPage{
+ left:0;
+ border-radius:20px 0 0 20px;
+}
+
+.rightPage{
+ left:50%;
+ border-radius:0 20px 20px 0;
+}
+
+.pageHeader{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding-bottom:7px;
+ border-bottom:2px dashed var(--purple);
+}
+
+.pageHeader h2{
+ margin:0;
+ color:#8f689b;
+ font-size:19px;
+}
+
+.pageHeader span{
+ font-size:10px;
+ color:#a68baa;
+}
+
+.toolbar{
+ display:flex;
+ flex-wrap:wrap;
+ gap:4px;
+ margin-top:7px;
+ padding:5px;
+ background:#f7effa;
+ border:1px solid #dfcce8;
+ border-radius:10px;
+}
+
+.toolbar button,
+.toolbar select{
+ height:28px;
+ border:1px solid #d6c0e1;
+ border-radius:7px;
+ background:white;
+ color:var(--text);
+ cursor:pointer;
+}
+
+.toolbar button{
+ min-width:28px;
+}
+
+.toolbar select{
+ padding:2px;
+}
+
+.editor{
+ width:100%;
+ height:300px;
+ margin-top:7px;
+ padding:7px 9px;
+ overflow-y:auto;
+ outline:none;
+ color:#57465d;
+ font-family:"Lucida Handwriting","Lucida Calligraphy","Segoe Print",cursive;
+ font-size:14px;
+ line-height:27px;
+ background:
+ repeating-linear-gradient(
+  to bottom,
+  transparent 0,
+  transparent 26px,
+  #e9deee 27px
+ );
+ overflow-wrap:anywhere;
+}
+
+.editor:empty::before{
+ content:"Write your thoughts here...";
+ color:rgba(120,95,125,.45);
+}
+
+.wordCount{
+ text-align:right;
+ font-size:10px;
+ color:#9a83a0;
+ margin-top:2px;
+}
+
+.extraRow{
+ display:flex;
+ gap:5px;
+ margin-top:5px;
+}
+
+.moodSelect{
+ flex:1;
+ padding:6px;
+ border:1px solid #d6c0e1;
+ border-radius:8px;
+ background:#fff;
+ color:var(--text);
+}
+
+.pixelInput{
+ flex:2;
+ padding:7px;
+ border:1px solid #d5bde2;
+ border-radius:8px;
+ outline:none;
+ background:#f7eefb;
+}
+
+.stickerRow{
+ display:flex;
+ gap:5px;
+ flex-wrap:wrap;
+ margin-top:5px;
+}
+
+.stickerRow button{
+ border:1px solid #dbc8e5;
+ background:white;
+ border-radius:8px;
+ padding:4px 7px;
+ cursor:pointer;
+}
+
+.photoArea{
+ margin-top:5px;
+ display:flex;
+ align-items:center;
+ gap:7px;
+}
+
+.photoArea label{
+ cursor:pointer;
+ background:var(--blue);
+ padding:6px 9px;
+ border-radius:8px;
+ font-size:11px;
+ font-weight:bold;
+}
+
+.photoArea input{
+ display:none;
+}
+
+.photoPreview{
+ max-width:65px;
+ max-height:45px;
+ border-radius:7px;
+ object-fit:cover;
+}
+
+.voiceRow{
+ display:flex;
+ gap:5px;
+ margin-top:5px;
+}
+
+.voiceButton{
+ flex:1;
+ border:0;
+ border-radius:9px;
+ padding:7px;
+ background:var(--pink);
+ color:var(--text);
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.speakButton{
+ border:0;
+ border-radius:9px;
+ padding:7px 12px;
+ background:var(--blue);
+ color:var(--text);
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.favoriteButton{
+ border:0;
+ border-radius:9px;
+ padding:7px 11px;
+ background:#fff;
+ cursor:pointer;
+}
+
+.favoriteButton.active{
+ background:#ffe0ec;
+}
+
+.status{
+ font-size:9px;
+ text-align:center;
+ color:#9a83a0;
+ height:13px;
+}
+
+/* ================= FLIP ================= */
+
+.turningPage{
+ position:absolute;
+ top:0;
+ width:50%;
+ height:100%;
+ z-index:100;
+ transform-style:preserve-3d;
+ pointer-events:none;
+ display:none;
+ background:#fff8e9;
+}
+
+.rightTurn{
+ left:50%;
+ transform-origin:left center;
+}
+
+.leftTurn{
+ left:0;
+ transform-origin:right center;
+}
+
+.flipRight{
+ animation:flipRight .72s cubic-bezier(.65,0,.35,1) forwards;
+}
+
+.flipLeft{
+ animation:flipLeft .72s cubic-bezier(.65,0,.35,1) forwards;
+}
+
+@keyframes flipRight{
+ from{transform:rotateY(0)}
+ to{transform:rotateY(-180deg)}
+}
+
+@keyframes flipLeft{
+ from{transform:rotateY(0)}
+ to{transform:rotateY(180deg)}
+}
+
+/* ================= COVER ================= */
+
+.cover{
+ position:absolute;
+ inset:0;
+ z-index:500;
+ border:8px solid white;
+ border-radius:22px 38px 38px 22px;
+
+ background:
+ radial-gradient(circle at 15% 15%,rgba(255,255,255,.8) 0 3px,transparent 4px),
+ radial-gradient(circle at 65% 30%,rgba(255,255,255,.6) 0 4px,transparent 5px),
+ linear-gradient(145deg,#f7c8dc,#ddc7ef 48%,#c6e7f5);
+
+ background-size:30px 30px,40px 40px,100% 100%;
+
+ box-shadow:
+ 28px 40px 60px rgba(70,45,80,.38),
+ 0 20px 0 #a98bb5,
+ inset 15px 15px 35px rgba(255,255,255,.85),
+ inset -18px -20px 35px rgba(80,50,90,.17);
+
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+
+ transform-origin:left center;
+ transform-style:preserve-3d;
+ transition:transform 1.1s cubic-bezier(.65,0,.35,1);
+ cursor:pointer;
+}
+
+.cover::before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:
+ repeating-radial-gradient(
+  circle at 20% 30%,
+  rgba(255,255,255,.3) 0,
+  rgba(255,255,255,.3) 1px,
+  transparent 2px,
+  transparent 5px
+ );
+ opacity:.7;
+ pointer-events:none;
+}
+
+.cover.open{
+ transform:rotateY(-178deg);
+ pointer-events:none;
+}
+
+.coverBow{
+ position:relative;
+ z-index:5;
+ font-size:90px;
+ transform:translateZ(90px);
+ filter:drop-shadow(9px 14px 6px rgba(70,45,80,.25));
+}
+
+.cover h1{
+ position:relative;
+ z-index:5;
+ margin:5px;
+ font-size:clamp(45px,8vw,80px);
+ color:var(--purpleDark);
+ text-shadow:4px 4px white,8px 9px rgba(120,80,130,.25);
+ transform:translateZ(70px);
+}
+
+.coverName{
+ position:relative;
+ z-index:5;
+ padding:10px 27px;
+ border-radius:20px;
+ background:rgba(255,255,255,.75);
+ color:#a36e9f;
+ font-size:25px;
+ box-shadow:0 10px 20px rgba(80,50,90,.2);
+ transform:translateZ(75px);
+}
+
+.paws{
+ position:absolute;
+ left:22px;
+ bottom:28px;
+ width:190px;
+ height:590px;
+ transform:rotate(-14deg) translateZ(50px);
+ z-index:8;
+ filter:drop-shadow(5px 8px 4px rgba(70,45,80,.23));
+}
+
+.paw{
+ position:absolute;
+ font-size:39px;
+}
+
+.paw:nth-child(1){left:0;top:0}
+.paw:nth-child(2){left:55px;top:75px}
+.paw:nth-child(3){left:15px;top:150px}
+.paw:nth-child(4){left:75px;top:225px}
+.paw:nth-child(5){left:35px;top:300px}
+.paw:nth-child(6){left:92px;top:375px}
+.paw:nth-child(7){left:50px;top:450px}
+.paw:nth-child(8){left:108px;top:525px}
+
+/* ================= CONTROLS ================= */
+
+.controls{
+ width:min(1050px,100%);
+ margin:17px auto;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:10px;
+ position:relative;
+ z-index:800;
+}
+
+.controls button{
+ padding:10px 19px;
+ border:0;
+ border-radius:13px;
+ background:linear-gradient(135deg,var(--purple),var(--pink));
+ color:var(--text);
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.controls button:disabled{
+ opacity:.45;
+ cursor:not-allowed;
+}
+
+#pageNumber{
+ padding:9px 15px;
+ border-radius:13px;
+ background:white;
+ color:var(--purpleDark);
+ font-weight:bold;
+}
+
+/* ================= DASHBOARD MODAL ================= */
+
+.modal{
+ position:fixed;
+ inset:0;
+ z-index:2000;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+ background:rgba(70,45,80,.38);
+ backdrop-filter:blur(5px);
+}
+
+.modalBox{
+ width:min(700px,100%);
+ max-height:90vh;
+ overflow:auto;
+ background:#fffaf2;
+ border:4px solid var(--purple);
+ border-radius:25px;
+ padding:22px;
+ box-shadow:0 25px 60px rgba(40,20,50,.3);
+}
+
+.modalHeader{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.modalHeader h2{
+ margin:0;
+ color:var(--purpleDark);
+}
+
+.close{
+ border:0;
+ background:var(--pink);
+ border-radius:9px;
+ padding:7px 11px;
+ cursor:pointer;
+}
+
+.searchInput{
+ width:100%;
+ padding:12px;
+ border:2px solid var(--purple);
+ border-radius:12px;
+ margin:12px 0;
+ outline:none;
+}
+
+.searchResult{
+ background:white;
+ border-radius:12px;
+ padding:11px;
+ margin:6px 0;
+ cursor:pointer;
+ border:1px solid #eaddec;
+}
+
+.calendar{
+ display:grid;
+ grid-template-columns:repeat(7,1fr);
+ gap:4px;
+ margin-top:10px;
+}
+
+.calDay{
+ min-height:40px;
+ padding:5px;
+ border-radius:8px;
+ background:white;
+ text-align:center;
+ font-size:11px;
+ cursor:pointer;
+}
+
+.calDay.written{
+ background:var(--pink);
+ font-weight:bold;
+}
+
+.calDay.favorite{
+ outline:3px solid var(--purple);
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px;
+ margin-top:10px;
+}
+
+.stat{
+ background:white;
+ border-radius:13px;
+ padding:14px;
+ text-align:center;
+}
+
+.stat strong{
+ display:block;
+ font-size:25px;
+ color:#9a70a2;
+}
+
+.backupButtons{
+ display:flex;
+ gap:7px;
+ flex-wrap:wrap;
+ margin-top:10px;
+}
+
+.backupButtons button{
+ border:0;
+ border-radius:10px;
+ padding:9px 12px;
+ background:var(--blue);
+ color:var(--text);
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.fileInput{
+ display:none;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:800px){
+
+ .book{
+  height:690px;
+ }
+
+ .page{
+  padding:15px 10px;
+ }
+
+ .pageHeader h2{
+  font-size:15px;
+ }
+
+ .pageHeader span{
+  font-size:8px;
+ }
+
+ .editor{
+  height:285px;
+  font-size:13px;
+  line-height:25px;
+ }
+
+ .cover h1{
+  font-size:48px;
+ }
+
+ .coverName{
+  font-size:18px;
+ }
+
+ .coverBow{
+  font-size:70px;
+ }
+
+ .paws{
+  transform:scale(.62) rotate(-14deg) translateZ(40px);
+  transform-origin:bottom left;
+ }
+
+ .stats{
+  grid-template-columns:1fr;
+ }
+
+ .topBar{
+  align-items:flex-start;
+ }
+
+ .topBar h2{
+  font-size:17px;
+ }
+
+ .topActions button{
+  font-size:10px;
+  padding:7px;
+ }
+
+ .controls button{
+  padding:9px 11px;
+  font-size:11px;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+LOGIN
+===================================================== -->
+
+<section id="loginScreen">
+
+<div class="loginCard">
+
+ <div class="loginBow">🎀</div>
+
+ <h1>My Little Journal</h1>
+
+ <p>
+ Your private little place for thoughts,
+ memories and dreams.
+ </p>
+
+ <input
+  id="email"
+  type="email"
+  placeholder="Email"
+ >
+
+ <input
+  id="password"
+  type="password"
+  placeholder="Password"
+ >
+
+ <input
+  id="writerName"
+  type="text"
+  placeholder="Your name"
+ >
+
+ <button
+  class="mainButton"
+  onclick="createOrLogin()"
+ >
+ Open My Journal 💗
+ </button>
+
+ <div id="loginMessage"></div>
+
+</div>
+</section>
+
+
+<!-- =====================================================
+JOURNAL
+===================================================== -->
+
+<section id="journal">
+
+<div class="topBar">
+
+ <h2>🌸 My Digital Journal</h2>
+
+ <div class="topActions">
+
+  <button onclick="openSearch()">
+   🔎 Search
+  </button>
+
+  <button onclick="openCalendar()">
+   📅 Calendar
+  </button>
+
+  <button onclick="openStats()">
+   📊 Year
+  </button>
+
+  <button onclick="exportJournal()">
+   💾 Backup
+  </button>
+
+  <button onclick="document.getElementById('importFile').click()">
+   📥 Restore
+  </button>
+
+  <input
+   id="importFile"
+   class="fileInput"
+   type="file"
+   accept=".json"
+   onchange="importJournal(event)"
+  >
+
+  <button onclick="deleteAllJournal()">
+   🗑️ Delete
+  </button>
+
+  <button class="lock" onclick="lockJournal()">
+   🔒 Lock
+  </button>
+
+ </div>
+
+</div>
+
+
+<div class="book">
+
+ <div class="bookBase"></div>
+
+ <div class="spine"></div>
+
+ <div id="leftPage" class="page leftPage"></div>
+
+ <div id="rightPage" class="page rightPage"></div>
+
+ <div id="turningPage" class="turningPage"></div>
+
+
+ <!-- COVER -->
+
+ <div id="cover" class="cover" onclick="openBook()">
+
+  <div class="coverBow">🎀</div>
+
+  <h1>My Journal</h1>
+
+  <div id="coverName" class="coverName"></div>
+
+  <div class="paws">
+   <span class="paw">🐾</span>
+   <span class="paw">🐾</span>
+   <span class="paw">🐾</span>
+   <span class="paw">🐾</span>
+   <span class="paw">🐾</span>
+   <span class="paw">🐾</span>
+   <span class="paw">🐾</span>
+   <span class="paw">🐾</span>
+  </div>
+
+ </div>
+
+</div>
+
+
+<div class="controls">
+
+ <button id="previousButton" onclick="previousSpread()">
+ ← Previous
+ </button>
+
+ <span id="pageNumber">
+  Cover
+ </span>
+
+ <button id="nextButton" onclick="nextSpread()">
+ Next →
+ </button>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+SEARCH MODAL
+===================================================== -->
+
+<div id="searchModal" class="modal">
+
+ <div class="modalBox">
+
+  <div class="modalHeader">
+
+   <h2>🔎 Search Journal</h2>
+
+   <button class="close" onclick="closeModal('searchModal')">
+    ✕
+   </button>
+
+  </div>
+
+  <input
+   id="searchInput"
+   class="searchInput"
+   placeholder="Search your memories..."
+   oninput="searchJournal(this.value)"
+  >
+
+  <div id="searchResults">
+   Type something to search all 365 pages.
+  </div>
+
+ </div>
+
+</div>
+
+
+<!-- =====================================================
+CALENDAR MODAL
+===================================================== -->
+
+<div id="calendarModal" class="modal">
+
+ <div class="modalBox">
+
+  <div class="modalHeader">
+
+   <h2>📅 Your Journal Calendar</h2>
+
+   <button class="close" onclick="closeModal('calendarModal')">
+    ✕
+   </button>
+
+  </div>
+
+  <p>
+   Pink = days you've written something.
+   Purple outline = favorite.
+  </p>
+
+  <div id="calendar" class="calendar"></div>
+
+ </div>
+
+</div>
+
+
+<!-- =====================================================
+YEAR MODAL
+===================================================== -->
+
+<div id="statsModal" class="modal">
+
+ <div class="modalBox">
+
+  <div class="modalHeader">
+
+   <h2>📊 Year in Review</h2>
+
+   <button class="close" onclick="closeModal('statsModal')">
+    ✕
+   </button>
+
+  </div>
+
+  <div id="statsContent"></div>
+
+ </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+SETTINGS
+========================================================= */
+
+const TOTAL_PAGES = 365;
+const MAX_WORDS = 3000;
+
+let db = null;
+let currentUser = null;
+
+let currentLeft = 1;
+let bookOpened = false;
+let animating = false;
+let activeEditor = null;
+
+let saveTimers = {};
+let recognition = null;
+let recognizing = false;
+
+
+/* =========================================================
+DATABASE
+========================================================= */
+
+function openDatabase(){
+
+ return new Promise((resolve,reject)=>{
+
+  const request =
+   indexedDB.open(
+    "MyLittleJournalDatabase",
+    2
+   );
+
+  request.onupgradeneeded = event => {
+
+   const database =
+    event.target.result;
+
+   if(!database.objectStoreNames.contains("users")){
+
+    database.createObjectStore(
+     "users",
+     {keyPath:"email"}
+    );
+
+   }
+
+   if(!database.objectStoreNames.contains("pages")){
+
+    const pages =
+     database.createObjectStore(
+      "pages",
+      {keyPath:"id"}
+     );
+
+    pages.createIndex(
+     "email",
+     "email",
+     {unique:false}
+    );
+
+   }
+
+  };
+
+  request.onsuccess = event => {
+
+   db = event.target.result;
+
+   resolve(db);
+
+  };
+
+  request.onerror = () => reject(request.error);
+
+ });
+
+}
+
+
+function getUser(email){
+
+ return new Promise((resolve,reject)=>{
+
+  const request =
+   db.transaction("users","readonly")
+   .objectStore("users")
+   .get(email);
+
+  request.onsuccess =
+   () => resolve(request.result || null);
+
+  request.onerror =
+   () => reject(request.error);
+
+ });
+
+}
+
+
+function saveUser(user){
+
+ return new Promise((resolve,reject)=>{
+
+  const transaction =
+   db.transaction("users","readwrite");
+
+  transaction
+   .objectStore("users")
+   .put(user);
+
+  transaction.oncomplete =
+   () => resolve();
+
+  transaction.onerror =
+   () => reject(transaction.error);
+
+ });
+
+}
+
+
+function getPage(number){
+
+ return new Promise((resolve,reject)=>{
+
+  const request =
+   db.transaction("pages","readonly")
+   .objectStore("pages")
+   .get(`${currentUser.email}_${number}`);
+
+  request.onsuccess = () => {
+
+   resolve(
+    request.result || {
+
+     id:`${currentUser.email}_${number}`,
+
+     email:currentUser.email,
+
+     number,
+
+     content:"",
+
+     pixel:"",
+
+     mood:"",
+
+     sticker:"",
+
+     photo:"",
+
+     favorite:false,
+
+     updatedAt:null
+
+    }
+   );
+
+  };
+
+  request.onerror =
+   () => reject(request.error);
+
+ });
+
+}
+
+
+function savePage(page){
+
+ return new Promise((resolve,reject)=>{
+
+  const transaction =
+   db.transaction("pages","readwrite");
+
+  page.updatedAt =
+   new Date().toISOString();
+
+  transaction
+   .objectStore("pages")
+   .put(page);
+
+  transaction.oncomplete =
+   () => resolve();
+
+  transaction.onerror =
+   () => reject(transaction.error);
+
+ });
+
+}
+
+
+/* =========================================================
+PASSWORD HASH
+========================================================= */
+
+async function hashPassword(password){
+
+ const data =
+  new TextEncoder().encode(password);
+
+ const hash =
+  await crypto.subtle.digest(
+   "SHA-256",
+   data
+  );
+
+ return Array
+  .from(new Uint8Array(hash))
+  .map(
+   b=>b.toString(16).padStart(2,"0")
+  )
+  .join("");
+
+}
+
+
+/* =========================================================
+LOGIN
+========================================================= */
+
+async function createOrLogin(){
+
+ const email =
+  document.getElementById("email")
+  .value.trim().toLowerCase();
+
+ const password =
+  document.getElementById("password")
+  .value;
+
+ const name =
+  document.getElementById("writerName")
+  .value.trim();
+
+ const message =
+  document.getElementById("loginMessage");
+
+ if(!email || !password || !name){
+
+  message.textContent =
+   "Please fill in everything 💗";
+
+  return;
+
+ }
+
+ try{
+
+  if(!db)
+   await openDatabase();
+
+  const existing =
+   await getUser(email);
+
+  const passwordHash =
+   await hashPassword(password);
+
+  if(existing){
+
+   if(existing.passwordHash !== passwordHash){
+
+    message.textContent =
+     "Incorrect password 🔒";
+
+    return;
+
+   }
+
+   currentUser = existing;
+
+  }else{
+
+   currentUser = {
+
+    email,
+    name,
+    passwordHash,
+    createdAt:new Date().toISOString()
+
+   };
+
+   await saveUser(currentUser);
+
+  }
+
+  openJournal();
+
+ }catch(error){
+
+  console.error(error);
+
+  message.textContent =
+   "Something went wrong.";
+
+ }
+
+}
+
+
+/* =========================================================
+OPEN
+========================================================= */
+
+function openJournal(){
+
+ document.getElementById("coverName")
+  .textContent =
+  currentUser.name;
+
+ document.getElementById("loginScreen")
+  .style.display="none";
+
+ document.getElementById("journal")
+  .style.display="block";
+
+ currentLeft=1;
+ bookOpened=false;
+
+ renderSpread();
+
+}
+
+
+function openBook(){
+
+ if(bookOpened || animating)
+  return;
+
+ bookOpened=true;
+
+ document.getElementById("cover")
+  .classList.add("open");
+
+ renderSpread();
+
+}
+
+
+/* =========================================================
+PAGE HTML
+========================================================= */
+
+async function pageTemplate(number){
+
+ if(number > TOTAL_PAGES){
+
+  return `
+   <div style="
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center">
+    <div>
+     <div style="font-size:55px">🌸</div>
+     <h2>The End</h2>
+     <p>You reached page 365.</p>
+    </div>
+   </div>
+  `;
+
+ }
+
+ const page =
+  await getPage(number);
+
+ const photoHTML =
+  page.photo
+  ?
+  `<img class="photoPreview" src="${page.photo}">`
+  :
+  "";
+
+ const favorite =
+  page.favorite
+  ? "⭐"
+  : "☆";
+
+ return `
+
+ <div class="pageHeader">
+
+  <h2>Day ${number}</h2>
+
+  <span>
+   Page ${number} / ${TOTAL_PAGES}
+  </span>
+
+ </div>
+
+
+ <div class="toolbar">
+
+  <button
+   onmousedown="keepEditorFocus(event)"
+   onclick="formatCurrent('bold')"
+  >B</button>
+
+  <button
+   onmousedown="keepEditorFocus(event)"
+   onclick="formatCurrent('italic')"
+  >I</button>
+
+  <button
+   onmousedown="keepEditorFocus(event)"
+   onclick="formatCurrent('underline')"
+  >U</button>
+
+  <select
+   onmousedown="keepEditorFocus(event)"
+   onchange="changeFont(this.value)"
+  >
+
+   <option value="Lucida">Lucida</option>
+   <option value="Arial">Arial</option>
+   <option value="Georgia">Georgia</option>
+   <option value="Courier">Courier</option>
+   <option value="Comic">Comic</option>
+
+  </select>
+
+  <button
+   onmousedown="keepEditorFocus(event)"
+   onclick="formatCurrent('justifyLeft')"
+  >←</button>
+
+  <button
+   onmousedown="keepEditorFocus(event)"
+   onclick="formatCurrent('justifyCenter')"
+  >↔</button>
+
+  <button
+   onmousedown="keepEditorFocus(event)"
+   onclick="formatCurrent('justifyRight')"
+  >→</button>
+
+  <button
+   onmousedown="keepEditorFocus(event)"
+   onclick="formatCurrent('undo')"
+  >↶</button>
+
+  <button
+   onmousedown="keepEditorFocus(event)"
+   onclick="formatCurrent('redo')"
+  >↷</button>
+
+ </div>
+
+
+ <div
+  class="editor"
+  contenteditable="true"
+  spellcheck="true"
+  data-page="${number}"
+  onfocus="activeEditor=this"
+  oninput="editorChanged(${number},this)"
+ >${page.content}</div>
+
+
+ <div
+  class="wordCount"
+  id="wordCount${number}"
+ >
+  ${countWordsFromHTML(page.content)}
+  / ${MAX_WORDS} words
+ </div>
+
+
+ <div class="voiceRow">
+
+  <button
+   class="voiceButton"
+   onclick="startVoice(${number})"
+  >
+   🎙️ Voice to Text
+  </button>
+
+  <button
+   class="speakButton"
+   onclick="readPage(${number})"
+  >
+   🔊 Read
+  </button>
+
+ </div>
+
+
+ <div class="extraRow">
+
+  <select
+   class="moodSelect"
+   onchange="moodChanged(${number},this.value)"
+  >
+
+   <option value="">💭 Mood</option>
+   <option ${page.mood==="😊 Happy"?"selected":""}>😊 Happy</option>
+   <option ${page.mood==="😍 Loved"?"selected":""}>😍 Loved</option>
+   <option ${page.mood==="😌 Calm"?"selected":""}>😌 Calm</option>
+   <option ${page.mood==="😂 Funny"?"selected":""}>😂 Funny</option>
+   <option ${page.mood==="😭 Sad"?"selected":""}>😭 Sad</option>
+   <option ${page.mood==="😡 Angry"?"selected":""}>😡 Angry</option>
+   <option ${page.mood==="😴 Tired"?"selected":""}>😴 Tired</option>
+   <option ${page.mood==="🤩 Excited"?"selected":""}>🤩 Excited</option>
+
+  </select>
+
+
+  <input
+   class="pixelInput"
+   value="${escapeHTML(page.pixel)}"
+   placeholder="🖼️ Pixel-art idea..."
+   oninput="pixelChanged(${number},this.value)"
+  >
+
+  <button
+   class="favoriteButton ${page.favorite?"active":""}"
+   onclick="toggleFavorite(${number})"
+  >
+   ${favorite}
+  </button>
+
+ </div>
+
+
+ <div class="stickerRow">
+
+  <button onclick="addSticker(${number},'🎀')">🎀</button>
+  <button onclick="addSticker(${number},'🐾')">🐾</button>
+  <button onclick="addSticker(${number},'🌸')">🌸</button>
+  <button onclick="addSticker(${number},'🦋')">🦋</button>
+  <button onclick="addSticker(${number},'⭐')">⭐</button>
+  <button onclick="addSticker(${number},'🌙')">🌙</button>
+  <button onclick="addSticker(${number},'💗')">💗</button>
+  <button onclick="addSticker(${number},'☁️')">☁️</button>
+
+ </div>
+
+
+ <div class="photoArea">
+
+  <label>
+   📷 Add Photo
+   <input
+    type="file"
+    accept="image/*"
+    onchange="photoChanged(${number},this.files[0])"
+   >
+  </label>
+
+  ${photoHTML}
+
+ </div>
+
+
+ <div
+  id="status${number}"
+  class="status"
+ >
+  ${page.updatedAt ? "✓ Saved" : ""}
+ </div>
+
+ `;
+
+}
+
+
+/* =========================================================
+RENDER
+========================================================= */
+
+async function renderSpread(){
+
+ if(!bookOpened){
+
+  document.getElementById("pageNumber")
+   .textContent="Cover";
+
+  document.getElementById("previousButton")
+   .disabled=true;
+
+  document.getElementById("nextButton")
+   .disabled=true;
+
+  return;
+
+ }
+
+ leftPage.innerHTML =
+  await pageTemplate(currentLeft);
+
+ rightPage.innerHTML =
+  await pageTemplate(currentLeft+1);
+
+ document.getElementById("pageNumber")
+  .textContent =
+  `Days ${currentLeft}–${Math.min(
+   currentLeft+1,
+   TOTAL_PAGES
+  )} / ${TOTAL_PAGES}`;
+
+ document.getElementById("previousButton")
+  .disabled=currentLeft===1;
+
+ document.getElementById("nextButton")
+  .disabled=
+  currentLeft+1>=TOTAL_PAGES;
+
+}
+
+
+/* =========================================================
+PAGE TURN
+========================================================= */
+
+async function nextSpread(){
+
+ if(!bookOpened ||
+    animating ||
+    currentLeft+1>=TOTAL_PAGES)
+  return;
+
+ animating=true;
+
+ turningPage.className=
+  "turningPage rightTurn";
+
+ turningPage.innerHTML=
+  rightPage.innerHTML;
+
+ turningPage.style.display="block";
+
+ requestAnimationFrame(()=>{
+  turningPage.classList.add("flipRight");
+ });
+
+ setTimeout(async()=>{
+
+  currentLeft+=2;
+
+  turningPage.style.display="none";
+  turningPage.className="turningPage";
+  turningPage.innerHTML="";
+
+  await renderSpread();
+
+  animating=false;
+
+ },720);
+
+}
+
+
+async function previousSpread(){
+
+ if(!bookOpened ||
+    animating ||
+    currentLeft<=1)
+  return;
+
+ animating=true;
+
+ turningPage.className=
+  "turningPage leftTurn";
+
+ turningPage.innerHTML=
+  leftPage.innerHTML;
+
+ turningPage.style.display="block";
+
+ requestAnimationFrame(()=>{
+  turningPage.classList.add("flipLeft");
+ });
+
+ setTimeout(async()=>{
+
+  currentLeft-=2;
+
+  turningPage.style.display="none";
+  turningPage.className="turningPage";
+  turningPage.innerHTML="";
+
+  await renderSpread();
+
+  animating=false;
+
+ },720);
+
+}
+
+
+/* =========================================================
+EDITOR
+========================================================= */
+
+function editorChanged(number,editor){
+
+ activeEditor=editor;
+
+ if(countWords(editor.innerText)>MAX_WORDS){
+
+  trimEditor(editor);
+
+  alert(
+   "Maximum 3,000 words reached."
+  );
+
+ }
+
+ updateCounter(number,editor);
+
+ clearTimeout(saveTimers[number]);
+
+ saveTimers[number]=setTimeout(
+  ()=>saveEditor(number,editor),
+  250
+ );
+
+}
+
+
+async function saveEditor(number,editor){
+
+ const page=
+  await getPage(number);
+
+ page.content=
+  editor.innerHTML;
+
+ await savePage(page);
+
+ const status=
+  document.getElementById(
+   `status${number}`
+  );
+
+ if(status)
+  status.textContent="✓ Saved";
+
+}
+
+
+function keepEditorFocus(event){
+
+ event.preventDefault();
+
+}
+
+
+function formatCurrent(command){
+
+ if(!activeEditor)
+  return;
+
+ activeEditor.focus();
+
+ document.execCommand(
+  command,
+  false,
+  null
+ );
+
+ saveEditor(
+  Number(activeEditor.dataset.page),
+  activeEditor
+ );
+
+}
+
+
+function changeFont(font){
+
+ if(!activeEditor)
+  return;
+
+ activeEditor.focus();
+
+ const fonts={
+
+  Lucida:"Lucida Handwriting",
+  Arial:"Arial",
+  Georgia:"Georgia",
+  Courier:"Courier New",
+  Comic:"Comic Sans MS"
+
+ };
+
+ document.execCommand(
+  "fontName",
+  false,
+  fonts[font]
+ );
+
+ saveEditor(
+  Number(activeEditor.dataset.page),
+  activeEditor
+ );
+
+}
+
+
+/* =========================================================
+WORD COUNT
+========================================================= */
+
+function countWords(text){
+
+ const clean=
+  text.trim().replace(/\s+/g," ");
+
+ if(!clean)
+  return 0;
+
+ return clean.split(" ").length;
+
+}
+
+
+function countWordsFromHTML(html){
+
+ const temp=
+  document.createElement("div");
+
+ temp.innerHTML=html||"";
+
+ return countWords(
+  temp.innerText
+ );
+
+}
+
+
+function updateCounter(number,editor){
+
+ const counter=
+  document.getElementById(
+   `wordCount${number}`
+  );
+
+ if(counter){
+
+  counter.textContent=
+   `${countWords(editor.innerText)} / ${MAX_WORDS} words`;
+
+ }
+
+}
+
+
+function trimEditor(editor){
+
+ const words=
+  editor.innerText
+  .trim()
+  .split(/\s+/)
+  .slice(0,MAX_WORDS);
+
+ editor.innerText=
+  words.join(" ");
+
+}
+
+
+/* =========================================================
+VOICE TO TEXT
+========================================================= */
+
+function startVoice(number){
+
+ const SpeechRecognition =
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
+
+ if(!SpeechRecognition){
+
+  alert(
+   "Voice-to-text is not supported by this browser. Try Chrome or Safari."
+  );
+
+  return;
+
+ }
+
+
+ const editor=
+  document.querySelector(
+   `.editor[data-page="${number}"]`
+  );
+
+ if(!editor)
+  return;
+
+ activeEditor=editor;
+
+ recognition=
+  new SpeechRecognition();
+
+ recognition.lang="en-US";
+
+ recognition.continuous=true;
+
+ recognition.interimResults=true;
+
+ recognizing=true;
+
+ editor.focus();
+
+ recognition.onresult=
+  event=>{
+
+   let finalText="";
+
+   for(
+    let i=event.resultIndex;
+    i<event.results.length;
+    i++
+   ){
+
+    const transcript=
+     event.results[i][0].transcript;
+
+    if(event.results[i].isFinal)
+     finalText+=transcript+" ";
+
+   }
+
+
+   if(finalText){
+
+    editor.innerText=
+     editor.innerText+
+     (editor.innerText?" ":"")+
+     finalText;
+
+    editorChanged(
+     number,
+     editor
+    );
+
+   }
+
+  };
+
+
+ recognition.onerror=
+  event=>{
+
+   console.log(
+    "Voice error:",
+    event.error
+   );
+
+   recognizing=false;
+
+  };
+
+
+ recognition.onend=
+  ()=>{
+
+   recognizing=false;
+
+  };
+
+
+ recognition.start();
+
+
+ setTimeout(()=>{
+
+  if(recognizing){
+
+   recognition.stop();
+
+   recognizing=false;
+
+  }
+
+ },60000);
+
+ alert(
+  "🎙️ Speak now. Recording will stop after 60 seconds."
+ );
+
+}
+
+
+/* =========================================================
+TEXT TO SPEECH
+========================================================= */
+
+async function readPage(number){
+
+ const page=
+  await getPage(number);
+
+ const temp=
+  document.createElement("div");
+
+ temp.innerHTML=
+  page.content;
+
+ const text=
+  temp.innerText.trim();
+
+ if(!text){
+
+  alert(
+   "There is nothing written on this page yet."
+  );
+
+  return;
+
+ }
+
+ speechSynthesis.cancel();
+
+ const speech=
+  new SpeechSynthesisUtterance(text);
+
+ speech.rate=.9;
+
+ speech.pitch=1;
+
+ speechSynthesis.speak(speech);
+
+}
+
+
+/* =========================================================
+MOOD
+========================================================= */
+
+async function moodChanged(number,value){
+
+ const page=
+  await getPage(number);
+
+ page.mood=value;
+
+ await savePage(page);
+
+}
+
+
+/* =========================================================
+PIXEL DESCRIPTION
+========================================================= */
+
+async function pixelChanged(number,value){
+
+ const page=
+  await getPage(number);
+
+ page.pixel=value;
+
+ await savePage(page);
+
+}
+
+
+/* =========================================================
+STICKERS
+========================================================= */
+
+async function addSticker(number,sticker){
+
+ const page=
+  await getPage(number);
+
+ const editor=
+  document.querySelector(
+   `.editor[data-page="${number}"]`
+  );
+
+ if(!editor)
+  return;
+
+ activeEditor=editor;
+
+ editor.focus();
+
+ document.execCommand(
+  "insertText",
+  false,
+  sticker
+ );
+
+ await saveEditor(
+  number,
+  editor
+ );
+
+}
+
+
+/* =========================================================
+FAVORITES
+========================================================= */
+
+async function toggleFavorite(number){
+
+ const page=
+  await getPage(number);
+
+ page.favorite=
+  !page.favorite;
+
+ await savePage(page);
+
+ await renderSpread();
+
+}
+
+
+/* =========================================================
+PHOTO
+========================================================= */
+
+async function photoChanged(number,file){
+
+ if(!file)
+  return;
+
+ if(file.size>2*1024*1024){
+
+  alert(
+   "Please choose an image under 2MB."
+  );
+
+  return;
+
+ }
+
+ const reader=
+  new FileReader();
+
+ reader.onload=
+  async event=>{
+
+   const page=
+    await getPage(number);
+
+   page.photo=
+    event.target.result;
+
+   await savePage(page);
+
+   await renderSpread();
+
+  };
+
+ reader.readAsDataURL(file);
+
+}
+
+
+/* =========================================================
+SEARCH
+========================================================= */
+
+function openSearch(){
+
+ document.getElementById("searchModal")
+  .style.display="flex";
+
+ document.getElementById("searchInput")
+  .focus();
+
+}
+
+
+async function searchJournal(query){
+
+ const results=
+  document.getElementById(
+   "searchResults"
+  );
+
+ query=query.trim().toLowerCase();
+
+ if(!query){
+
+  results.textContent=
+   "Type something to search all 365 pages.";
+
+  return;
+
+ }
+
+ results.innerHTML=
+  "Searching...";
+
+ const matches=[];
+
+ for(
+  let i=1;
+  i<=TOTAL_PAGES;
+  i++
+ ){
+
+  const page=
+   await getPage(i);
+
+  const temp=
+   document.createElement("div");
+
+  temp.innerHTML=
+   page.content;
+
+  const text=
+   temp.innerText.toLowerCase();
+
+  if(
+   text.includes(query) ||
+   page.pixel.toLowerCase().includes(query) ||
+   page.mood.toLowerCase().includes(query)
+  ){
+
+   matches.push({
+    number:i,
+    preview:
+     temp.innerText
+     .replace(/\s+/g," ")
+     .slice(0,120)
+   });
+
+  }
+
+ }
+
+ if(!matches.length){
+
+  results.textContent=
+   "No memories found.";
+
+  return;
+
+ }
+
+ results.innerHTML=
+  matches.map(
+   item=>`
+
+   <div
+    class="searchResult"
+    onclick="goToPage(${item.number})"
+   >
+    <strong>Day ${item.number}</strong>
+    <br>
+    ${escapeHTML(item.preview || "Empty page")}
+   </div>
+
+  `
+  ).join("");
+
+}
+
+
+/* =========================================================
+GO TO PAGE
+========================================================= */
+
+async function goToPage(number){
+
+ let left;
+
+ if(number%2===0)
+  left=number-1;
+ else
+  left=number;
+
+ if(left<1)
+  left=1;
+
+ currentLeft=left;
+
+ bookOpened=true;
+
+ document.getElementById("cover")
+  .classList.add("open");
+
+ closeModal("searchModal");
+
+ await renderSpread();
+
+}
+
+
+/* =========================================================
+CALENDAR
+========================================================= */
+
+async function openCalendar(){
+
+ const modal=
+  document.getElementById(
+   "calendarModal"
+  );
+
+ modal.style.display="flex";
+
+ const calendar=
+  document.getElementById(
+   "calendar"
+  );
+
+ calendar.innerHTML="Loading...";
+
+ const pages=[];
+
+ for(
+  let i=1;
+  i<=TOTAL_PAGES;
+  i++
+ ){
+
+  pages.push(
+   await getPage(i)
+  );
+
+ }
+
+ calendar.innerHTML=
+  pages.map(
+   page=>`
+
+   <div
+    class="
+     calDay
+     ${page.content || page.mood || page.photo ? "written":""}
+     ${page.favorite ? "favorite":""}
+    "
+    onclick="goToPage(${page.number});closeModal('calendarModal')"
+   >
+    ${page.number}
+    ${page.favorite?"⭐":""}
+   </div>
+
+  `
+  ).join("");
+
+}
+
+
+/* =========================================================
+YEAR STATS
+========================================================= */
+
+async function openStats(){
+
+ document.getElementById("statsModal")
+  .style.display="flex";
+
+ const content=
+  document.getElementById(
+   "statsContent"
+  );
+
+ content.innerHTML=
+  "Calculating your year...";
+
+ let written=0;
+ let words=0;
+ let favorites=0;
+ let photos=0;
+
+ const moods={};
+
+ for(
+  let i=1;
+  i<=TOTAL_PAGES;
+  i++
+ ){
+
+  const page=
+   await getPage(i);
+
+  const count=
+   countWordsFromHTML(
+    page.content
+   );
+
+  words+=count;
+
+  if(
+   page.content ||
+   page.mood ||
+   page.photo
+  )
+   written++;
+
+  if(page.favorite)
+   favorites++;
+
+  if(page.photo)
+   photos++;
+
+  if(page.mood)
+   moods[page.mood]=
+    (moods[page.mood]||0)+1;
+
+ }
+
+ const streak=
+  await calculateStreak();
+
+ let topMood="None yet";
+
+ if(Object.keys(moods).length){
+
+  topMood=
+   Object.entries(moods)
+   .sort((a,b)=>b[1]-a[1])[0][0];
+
+ }
+
+ content.innerHTML=`
+
+  <div class="stats">
+
+   <div class="stat">
+    <strong>${written}</strong>
+    Days Written
+   </div>
+
+   <div class="stat">
+    <strong>${words}</strong>
+    Words
+   </div>
+
+   <div class="stat">
+    <strong>${favorites}</strong>
+    Favorites
+   </div>
+
+   <div class="stat">
+    <strong>${photos}</strong>
+    Photos
+   </div>
+
+   <div class="stat">
+    <strong>${streak}</strong>
+    Writing Streak
+   </div>
+
+   <div class="stat">
+    <strong>${topMood}</strong>
+    Top Mood
+   </div>
+
+  </div>
+
+  <h3>
+   🌸 Keep writing — your story is growing.
+  </h3>
+
+ `;
+
+}
+
+
+/* =========================================================
+STREAK
+========================================================= */
+
+async function calculateStreak(){
+
+ let streak=0;
+
+ for(
+  let i=TOTAL_PAGES;
+  i>=1;
+  i--
+ ){
+
+  const page=
+   await getPage(i);
+
+  if(
+   page.content ||
+   page.mood ||
+   page.photo
+  ){
+
+   streak++;
+
+  }else{
+
+   break;
+
+  }
+
+ }
+
+ return streak;
+
+}
+
+
+/* =========================================================
+MODALS
+========================================================= */
+
+function closeModal(id){
+
+ document.getElementById(id)
+  .style.display="none";
+
+}
+
+
+/* =========================================================
+BACKUP
+========================================================= */
+
+async function exportJournal(){
+
+ const pages=[];
+
+ for(
+  let i=1;
+  i<=TOTAL_PAGES;
+  i++
+ ){
+
+  const page=
+   await getPage(i);
+
+  pages.push(page);
+
+ }
+
+ const backup={
+
+  app:"My Little Journal",
+
+  version:3,
+
+  user:{
+   email:currentUser.email,
+   name:currentUser.name
+  },
+
+  exportedAt:
+   new Date().toISOString(),
+
+  pages
+
+ };
+
+ const blob=
+  new Blob(
+   [
+    JSON.stringify(
+     backup,
+     null,
+     2
+    )
+   ],
+   {
+    type:"application/json"
+   }
+  );
+
+ const url=
+  URL.createObjectURL(blob);
+
+ const link=
+  document.createElement("a");
+
+ link.href=url;
+
+ link.download=
+  "my-little-journal-backup.json";
+
+ document.body.appendChild(link);
+
+ link.click();
+
+ link.remove();
+
+ URL.revokeObjectURL(url);
+
+}
+
+
+/* =========================================================
+RESTORE
+========================================================= */
+
+async function importJournal(event){
+
+ const file=
+  event.target.files[0];
+
+ if(!file)
+  return;
+
+ try{
+
+  const text=
+   await file.text();
+
+  const backup=
+   JSON.parse(text);
+
+  if(
+   !backup.pages ||
+   !Array.isArray(backup.pages)
+  ){
+
+   alert(
+    "Invalid journal backup."
+   );
+
+   return;
+
+  }
+
+  if(
+   !confirm(
+    "Restore this backup? Existing pages with the same numbers will be replaced."
+   )
+  )
+   return;
+
+  for(
+   const saved of backup.pages
+  ){
+
+   if(
+    saved.number<1 ||
+    saved.number>TOTAL_PAGES
+   )
+    continue;
+
+   const page={
+
+    id:
+     `${currentUser.email}_${saved.number}`,
+
+    email:
+     currentUser.email,
+
+    number:
+     saved.number,
+
+    content:
+     saved.content || "",
+
+    pixel:
+     saved.pixel || "",
+
+    mood:
+     saved.mood || "",
+
+    sticker:
+     saved.sticker || "",
+
+    photo:
+     saved.photo || "",
+
+    favorite:
+     !!saved.favorite,
+
+    updatedAt:
+     saved.updatedAt || null
+
+   };
+
+   await savePage(page);
+
+  }
+
+  alert(
+   "Journal restored successfully 💗"
+  );
+
+  await renderSpread();
+
+ }catch(error){
+
+  console.error(error);
+
+  alert(
+   "Could not restore this backup."
+  );
+
+ }
+
+ event.target.value="";
+
+}
+
+
+/* =========================================================
+DELETE
+========================================================= */
+
+async function deleteAllJournal(){
+
+ if(!confirm(
+  "Delete ALL 365 pages? This cannot be undone without a backup."
+ ))
+  return;
+
+ const transaction=
+  db.transaction(
+   "pages",
+   "readwrite"
+  );
+
+ const store=
+  transaction.objectStore("pages");
+
+ for(
+  let i=1;
+  i<=TOTAL_PAGES;
+  i++
+ ){
+
+  store.delete(
+   `${currentUser.email}_${i}`
+  );
+
+ }
+
+ transaction.oncomplete=
+  async()=>{
+
+   alert(
+    "All journal pages were deleted."
+   );
+
+   currentLeft=1;
+
+   await renderSpread();
+
+  };
+
+}
+
+
+/* =========================================================
+LOCK
+========================================================= */
+
+function lockJournal(){
+
+ if(recognition){
+
+  try{
+   recognition.stop();
+  }catch(e){}
+
+ }
+
+ speechSynthesis.cancel();
+
+ bookOpened=false;
+
+ currentLeft=1;
+
+ document.getElementById("cover")
+  .classList.remove("open");
+
+ document.getElementById("journal")
+  .style.display="none";
+
+ document.getElementById("loginScreen")
+  .style.display="flex";
+
+ document.getElementById("password")
+  .value="";
+
+ document.getElementById("writerName")
+  .value="";
+
+ activeEditor=null;
+
+}
+
+
+/* =========================================================
+ESCAPE
+========================================================= */
+
+function escapeHTML(value){
+
+ if(!value)
+  return "";
+
+ return String(value)
+  .replace(/&/g,"&amp;")
+  .replace(/"/g,"&quot;")
+  .replace(/</g,"&lt;")
+  .replace(/>/g,"&gt;");
+
+}
+
+
+/* =========================================================
+START
+========================================================= */
+
+openDatabase()
+ .catch(error=>{
+
+  console.error(error);
+
+  document.getElementById("loginMessage")
+   .textContent=
+   "Your browser does not support the journal database.";
+
+ });
+
+</script>
+
+</body>
+</html>
